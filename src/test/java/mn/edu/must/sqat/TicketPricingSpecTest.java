@@ -24,7 +24,7 @@ class TicketPricingSpecTest {
         "65, 4000", "120, 4000"
     })
     void basePriceAtBoundaries(int age, int expected) {
-        assertEquals(expected, tp.basePrice(age));
+        assertEquals(expected, tp.basePrice(age), "basePrice(" + age + ")");
     }
 
     // T1, T10: хүчингүй нас
@@ -48,7 +48,8 @@ class TicketPricingSpecTest {
         "3, true, 10, 0"
     })
     void finalPriceCombinations(int age, boolean weekend, int groupSize, int expected) {
-        assertEquals(expected, tp.finalPrice(age, weekend, groupSize));
+        assertEquals(expected, tp.finalPrice(age, weekend, groupSize),
+            "finalPrice(" + age + ", " + weekend + ", " + groupSize + ")");
     }
 
     // T20, T21: хүчингүй бүлгийн хэмжээ
